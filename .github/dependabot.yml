@@ -1,20 +1,26 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: opentofu
-    directories:
-      - /environments/*
-      - /modules/*
-      - /levels/*
-      # functions/custom uses the lab's own provider, never published: there is
-      # nothing for Dependabot to look up and the whole run failed on it.
-      - /functions/google-builtin
-    schedule:
-      interval: weekly
-  - package-ecosystem: gomod
-    directory: /custom-provider
-    schedule:
-      interval: weekly
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: opentofu
+  directories:
+  - /environments/*
+  - /modules/*
+  - /levels/*
+  - /functions/google-builtin
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: gomod
+  directory: /custom-provider
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
